@@ -1,8 +1,11 @@
-# Two Tesla V100s on a 2011 motherboard
+# Above 4G Decoding patch for Gigabyte GA-H67MA-USB3-B3 (Award BIOS F8)
 
-A BIOS patch for the **Gigabyte GA-H67MA-USB3-B3 (rev 1.0), Award BIOS F8**. With it, the board boots with one or two
-**NVIDIA Tesla V100 16 GB** cards (SXM2 on PCIe adapters, or PCIe) and maps their 16 GiB BARs above 4 GiB.
-The stock BIOS has no "Above 4G Decoding" option and cannot boot with a V100 installed.
+The stock BIOS of this 2011 board has no "Above 4G Decoding" option. This patch adds the behaviour: the BIOS places
+large 64-bit PCI BARs above 4 GiB (inside the CPU's 36-bit, 64 GiB address space) and declares that window to the OS
+in ACPI `_CRS`. There is no setup toggle; it is always on.
+
+It was made for **NVIDIA Tesla V100 16 GB** cards (SXM2 on PCIe adapters, or PCIe), which need a 16 GiB BAR. With the
+patch the board boots with one or two of them. With the stock BIOS it cannot boot with even one.
 
 Result on real hardware (i7-3770, 16 GB DDR3, CachyOS):
 
