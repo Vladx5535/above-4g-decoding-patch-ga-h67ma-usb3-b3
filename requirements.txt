@@ -1,0 +1,2 @@
+lhafile>=0.3
+capstone>=5.0

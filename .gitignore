@@ -1,0 +1,25 @@
+# Firmware images and dumps: Gigabyte code / board-specific data
+*.f8
+*.F8
+*.rom
+*.ROM
+*.BIN
+*.bin
+!lib/diag.bin
+out/
+reads/
+*.layout
+# local extracted work, never publish
+ws/
+*.zip
+# keys / secrets
+.ssh/
+*_ssh/
+id_*
+*.pem
+*.key
+.env
+# python
+__pycache__/
+*.pyc
+.venv/
